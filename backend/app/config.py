@@ -1,7 +1,9 @@
 import os
+import secrets
 
 DB_PATH = os.environ.get("SNAPSELL_DB", "/data/snapsell.db")
-SECRET_KEY = os.environ.get("SNAPSELL_SECRET", "dev-insecure-secret-change-me")
+# Without SNAPSELL_SECRET a random key is used, so sessions end when the server restarts.
+SECRET_KEY = os.environ.get("SNAPSELL_SECRET") or secrets.token_hex(32)
 
 FREE_CREDITS = int(os.environ.get("SNAPSELL_FREE_CREDITS", "5"))
 
